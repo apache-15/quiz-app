@@ -33,7 +33,7 @@ h2{font-size:1.1rem;line-height:1.4;margin:0 0 .7em;white-space:pre-wrap;word-br
 
 .card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .hint{color:var(--muted);font-size:.85rem;margin:.5em 0}
-#q-imgs img{display:block;max-width:100%;height:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;background:#fff}
+.imgs img{display:block;max-width:100%;height:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;background:#fff}
 
 #options{display:flex;flex-direction:column;gap:9px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;
@@ -61,6 +61,11 @@ h2{font-size:1.1rem;line-height:1.4;margin:0 0 .7em;white-space:pre-wrap;word-br
 .actions{position:fixed;left:0;right:0;bottom:0;padding:10px 14px max(12px,env(safe-area-inset-bottom));
   background:linear-gradient(transparent,var(--bg) 30%);max-width:760px;margin:0 auto}
 .actions .btn{margin-top:0}
+.actions.two{display:flex;gap:10px}
+.actions.two #qa-prev{flex:0 0 32%}
+.answer-box{margin-top:14px;padding:14px;border-radius:12px;background:var(--ok-bg);border:2px solid var(--ok);
+  white-space:pre-wrap;word-break:break-word;font-weight:600}
+.answer-box::before{content:"Ответ";display:block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ok);margin-bottom:4px}
 
 .score{text-align:center;margin:10px 0 18px}
 .score span{display:block;font-size:3rem;font-weight:800}

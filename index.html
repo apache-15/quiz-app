@@ -17,6 +17,7 @@
     <label class="switch"><input type="checkbox" id="opt-images" checked><span>Показывать скриншоты</span></label>
     <p class="muted" id="best"></p>
     <button class="btn primary big" id="btn-start">Пройти тест</button>
+    <button class="btn big" id="btn-qa">Вопрос — ответ (<span id="qa-total"></span>)</button>
   </section>
 
   <section id="screen-quiz" class="screen hidden">
@@ -27,7 +28,7 @@
     </header>
     <div class="card">
       <h2 id="q-text"></h2>
-      <div id="q-imgs"></div>
+      <div id="q-imgs" class="imgs"></div>
       <p class="hint" id="q-hint">Выберите один или несколько ответов</p>
       <div id="options"></div>
       <input type="text" id="q-input" class="text-input hidden" placeholder="Введите ответ" autocomplete="off">
@@ -36,6 +37,24 @@
     <footer class="actions">
       <button class="btn primary" id="btn-confirm" disabled>Подтвердить</button>
       <button class="btn primary hidden" id="btn-next">Далее</button>
+    </footer>
+  </section>
+
+  <section id="screen-qa" class="screen hidden">
+    <header class="topbar">
+      <button class="icon-btn" id="qa-exit" aria-label="Выйти">✕</button>
+      <div class="progress"><div id="qa-bar"></div></div>
+      <span id="qa-counter"></span>
+    </header>
+    <div class="card">
+      <h2 id="qa-text"></h2>
+      <div id="qa-imgs" class="imgs"></div>
+      <div id="qa-answer" class="answer-box hidden"></div>
+    </div>
+    <footer class="actions two">
+      <button class="btn" id="qa-prev">Назад</button>
+      <button class="btn primary" id="qa-show">Показать ответ</button>
+      <button class="btn primary hidden" id="qa-next">Далее</button>
     </footer>
   </section>
 

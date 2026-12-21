@@ -1,6 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
-  const screens = ['start', 'quiz', 'result'];
+  const screens = ['start', 'quiz', 'qa', 'result'];
   const show = n => screens.forEach(s => $('screen-' + s).classList.toggle('hidden', s !== n));
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const norm = s => String(s).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, '').replace(/[.;,]+$/, '');
@@ -11,6 +11,46 @@
   $('total').textContent = QUESTIONS.length;
   const showBest = () => { const b = localStorage.getItem(BEST); $('best').textContent = b ? 'Лучший результат: ' + b : ''; };
   showBest();
+
+  function fillImgs(box, list) {
+    box.innerHTML = '';
+    if (!$('opt-images').checked) return;
+    list.forEach(src => {
+      const im = new Image(); im.src = src; im.loading = 'lazy'; im.alt = 'Скриншот вопроса';
+      im.onclick = () => { $('lightbox').firstElementChild.src = src; $('lightbox').classList.remove('hidden'); };
+      box.appendChild(im);
+    });
+  }
+
+  // ---------- раздел «Вопрос — ответ» ----------
+  let qaList = [], qi = 0;
+  function startQA() {
+    qaList = $('opt-shuffle').checked ? shuffle(QA) : QA.slice();
+    qi = 0; show('qa'); renderQA();
+  }
+  function renderQA() {
+    const q = qaList[qi];
+    $('qa-counter').textContent = (qi + 1) + ' / ' + qaList.length;
+    $('qa-bar').style.width = (qi / qaList.length * 100) + '%';
+    $('qa-text').textContent = q.q;
+    fillImgs($('qa-imgs'), q.img);
+    $('qa-answer').textContent = q.a;
+    $('qa-answer').classList.add('hidden');
+    $('qa-show').classList.remove('hidden'); $('qa-next').classList.add('hidden');
+    $('qa-prev').disabled = qi === 0;
+    $('qa-next').textContent = qi === qaList.length - 1 ? 'Завершить' : 'Далее';
+    window.scrollTo(0, 0);
+  }
+  $('qa-total').textContent = QA.length;
+  $('btn-qa').onclick = startQA;
+  $('qa-show').onclick = () => {
+    $('qa-answer').classList.remove('hidden');
+    $('qa-show').classList.add('hidden'); $('qa-next').classList.remove('hidden');
+    $('qa-answer').scrollIntoView({ block: 'nearest' });
+  };
+  $('qa-next').onclick = () => { if (qi < qaList.length - 1) { qi++; renderQA(); } else { show('start'); showBest(); } };
+  $('qa-prev').onclick = () => { if (qi > 0) { qi--; renderQA(); } };
+  $('qa-exit').onclick = () => { show('start'); showBest(); };
 
   function start(questions) {
     list = $('opt-shuffle').checked ? shuffle(questions) : questions.slice();
@@ -24,12 +64,7 @@
     $('counter').textContent = (idx + 1) + ' / ' + list.length;
     $('bar').style.width = (idx / list.length * 100) + '%';
     $('q-text').textContent = q.q;
-    const imgs = $('q-imgs'); imgs.innerHTML = '';
-    if ($('opt-images').checked) q.img.forEach(src => {
-      const im = new Image(); im.src = src; im.loading = 'lazy'; im.alt = 'Скриншот вопроса';
-      im.onclick = () => { $('lightbox').firstElementChild.src = src; $('lightbox').classList.remove('hidden'); };
-      imgs.appendChild(im);
-    });
+    fillImgs($('q-imgs'), q.img);
     const isInput = q.type === 'input';
     $('q-input').classList.toggle('hidden', !isInput);
     $('q-input').value = ''; $('q-input').readOnly = false; $('q-input').className = 'text-input' + (isInput ? '' : ' hidden');
@@ -122,6 +157,9 @@
   $('lightbox').onclick = () => $('lightbox').classList.add('hidden');
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') $('lightbox').classList.add('hidden');
+    if (e.key === 'Enter' && !$('screen-qa').classList.contains('hidden')) {
+      const s = $('qa-show'); (s.classList.contains('hidden') ? $('qa-next') : s).click(); return;
+    }
     if (e.key === 'Enter' && !$('screen-quiz').classList.contains('hidden')) {
       if (!$('btn-confirm').classList.contains('hidden')) { if (!$('btn-confirm').disabled) confirmAnswer(); }
       else next();
