@@ -1,6 +1,13 @@
-<p id="elem">Быть или не быть</p>
-
-<script>
-    elem.outerHTML = "Вот в чем вопрос"
-    alert(elem.outerHTML);
-</script>
+<!DOCTYPE html>
+<html>
+<body>
+  <table>
+    <tr>
+      <td id="hi">Привет!</td>
+    </tr>
+  </table>
+  <script>
+    console.log(document.getElementById('hi').parentNode.parentNode.tagName);
+  </script>
+</body>
+</html>

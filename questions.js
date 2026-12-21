@@ -522,7 +522,7 @@ const QUESTIONS = [
    "TABLE"
   ],
   "ans": [
-   3
+   1
   ],
   "img": [
    "img/33.webp",
@@ -752,7 +752,7 @@ const QUESTIONS = [
    "ни чего не выведет ошибка"
   ],
   "ans": [
-   4
+   7
   ],
   "img": [
    "img/57.webp"
@@ -841,7 +841,7 @@ const QUESTIONS = [
    "Да."
   ],
   "ans": [
-   1
+   0
   ],
   "img": []
  },
