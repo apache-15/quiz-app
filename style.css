@@ -1,0 +1,73 @@
+:root{
+  --bg:#f3f5fa;--card:#fff;--text:#1b2230;--muted:#667085;--line:#d5dbe7;
+  --accent:#2563eb;--ok:#16a34a;--ok-bg:#dcfce7;--bad:#dc2626;--bad-bg:#fee2e2;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#10141c;--card:#1a2130;--text:#e8ecf4;--muted:#97a1b5;--line:#2f394d;
+    --ok-bg:#12351f;--bad-bg:#401a1a;--ok:#4ade80;--bad:#f87171;--accent:#60a5fa}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:14px 14px 0;padding-top:max(14px,env(safe-area-inset-top))}
+.hidden{display:none!important}
+h1{margin:.6em 0 .3em;font-size:1.7rem}
+h2{font-size:1.1rem;line-height:1.4;margin:0 0 .7em;white-space:pre-wrap;word-break:break-word}
+.muted{color:var(--muted)}
+.screen{padding-bottom:110px}
+#screen-start{text-align:center;padding-top:12vh}
+.switch{display:flex;align-items:center;gap:10px;justify-content:center;margin:10px 0;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--accent)}
+
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text);
+  padding:14px 18px;border-radius:12px;cursor:pointer;width:100%;margin-top:10px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.big{padding:16px;font-size:1.05rem}
+.btn:disabled{opacity:.45;cursor:default}
+
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.icon-btn{border:0;background:var(--card);color:var(--text);width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.progress{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--accent);transition:width .25s}
+#counter{font-size:.9rem;color:var(--muted);min-width:56px;text-align:right}
+
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hint{color:var(--muted);font-size:.85rem;margin:.5em 0}
+#q-imgs img{display:block;max-width:100%;height:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;background:#fff}
+
+#options{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;
+  background:var(--card);border:2px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;
+  white-space:pre-wrap;word-break:break-word}
+.opt .box{flex:none;width:22px;height:22px;border:2px solid var(--muted);border-radius:6px;margin-top:1px;display:grid;place-items:center;font-size:.85rem;color:#fff}
+.opt.selected{border-color:var(--accent)}
+.opt.selected .box{background:var(--accent);border-color:var(--accent)}
+.opt.selected .box::after{content:"✓"}
+.opt.locked{cursor:default}
+.opt.correct{background:var(--ok-bg);border-color:var(--ok)}
+.opt.correct .box{background:var(--ok);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.opt.wrong .box{background:var(--bad);border-color:var(--bad)}
+.opt.wrong .box::after{content:"✕"}
+.opt.missed{border:2px solid var(--ok);background:transparent;box-shadow:0 0 0 1px var(--ok) inset}
+
+.text-input{width:100%;font:inherit;padding:13px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}
+.text-input.correct{border-color:var(--ok);background:var(--ok-bg)}
+.text-input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.verdict{margin-top:12px;padding:10px 12px;border-radius:10px;font-weight:600}
+.verdict.good{background:var(--ok-bg);color:var(--ok)}
+.verdict.fail{background:var(--bad-bg);color:var(--bad)}
+
+.actions{position:fixed;left:0;right:0;bottom:0;padding:10px 14px max(12px,env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,var(--bg) 30%);max-width:760px;margin:0 auto}
+.actions .btn{margin-top:0}
+
+.score{text-align:center;margin:10px 0 18px}
+.score span{display:block;font-size:3rem;font-weight:800}
+#mistakes{margin-bottom:6px}
+#mistakes h3{margin:.8em 0 .4em}
+#mistakes li{margin:.35em 0;white-space:pre-wrap;word-break:break-word}
+
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10;overflow:auto;display:flex;padding:10px;cursor:zoom-out}
+#lightbox img{margin:auto;max-width:none;width:min(1400px,200vw);background:#fff}
+@media(min-width:700px){#lightbox img{width:auto;max-width:96vw}}
