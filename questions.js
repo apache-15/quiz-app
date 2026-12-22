@@ -1109,7 +1109,7 @@ const QUESTIONS = [
    "1"
   ],
   "ans": [
-   0
+   1
   ],
   "img": [
    "img/85.webp"

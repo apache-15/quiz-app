@@ -2,25 +2,92 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Проверка CSS</title>
-  <style>
-    /* Проверяем вложенность без & и невалидное выражение */
-    p {
-      a {
-        font-size: 2em + 2;
-      }
-    }
-  </style>
+  <title>Проверка CSS Nesting из задания</title>
+  <style id="test-style"></style>
 </head>
 <body>
   <p>
-    <a href="#">Ссылка внутри параграфа</a>
+    Тестовый параграф <a href="#">ссылка</a>
   </p>
+  <pre id="out"></pre>
 
   <script>
-    const a = document.querySelector('p a');
-    const style = getComputedStyle(a);
-    console.log('font-size:', style.fontSize);
+    const variants = [
+      // Вариант 1 (с &)
+      `p {
+        color: green;
+        a {
+          font-weight: bold;
+          &:hover {
+            text-decoration: none;
+          }
+        }
+      }`,
+
+      // Вариант 2 (без &, a:hover внутри a)
+      `p a {
+        font-weight: bold;
+        a:hover {
+          text-decoration: none;
+        }
+      }`,
+
+      // Вариант 3 (a:hover на уровне p)
+      `p {
+        color: green;
+        a {
+          font-weight: bold;
+        }
+        a:hover {
+          text-decoration: none;
+        }
+      }`,
+
+      // Вариант 4 (:hover внутри a)
+      `p {
+        color: green;
+        a {
+          font-weight: bold;
+          :hover {
+            text-decoration: none;
+          }
+        }
+      }`,
+
+      // Вариант 5 (a:hover внутри a)
+      `p {
+        color: green;
+        a {
+          font-weight: bold;
+          a:hover {
+            text-decoration: none;
+          }
+        }
+      }`
+    ];
+
+    const styleEl = document.getElementById('test-style');
+    const out = document.getElementById('out');
+    const a = document.querySelector('a');
+    const p = document.querySelector('p');
+
+    function testVariant(cssText, idx) {
+      styleEl.textContent = cssText;
+      // Даем браузеру пересчитать стили
+      const csA = getComputedStyle(a);
+      const csP = getComputedStyle(p);
+
+      // Проверяем, применилось ли хоть что-то
+      const pGreen = csP.color === 'rgb(0, 128, 0)';
+      const aBold = csA.fontWeight === '700' || csA.fontWeight === 'bold';
+
+      out.textContent += `Вариант ${idx}:\n`;
+      out.textContent += `  p color green: ${pGreen}\n`;
+      out.textContent += `  a bold: ${aBold}\n`;
+      out.textContent += `  (ожидается hover: text-decoration none)\n\n`;
+    }
+
+    variants.forEach((v, i) => testVariant(v, i + 1));
   </script>
 </body>
 </html>
