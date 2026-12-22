@@ -1,13 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Проверка CSS</title>
+  <style>
+    /* Проверяем вложенность без & и невалидное выражение */
+    p {
+      a {
+        font-size: 2em + 2;
+      }
+    }
+  </style>
+</head>
 <body>
-  <table>
-    <tr>
-      <td id="hi">Привет!</td>
-    </tr>
-  </table>
+  <p>
+    <a href="#">Ссылка внутри параграфа</a>
+  </p>
+
   <script>
-    console.log(document.getElementById('hi').parentNode.parentNode.tagName);
+    const a = document.querySelector('p a');
+    const style = getComputedStyle(a);
+    console.log('font-size:', style.fontSize);
   </script>
 </body>
 </html>
